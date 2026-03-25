@@ -44,7 +44,7 @@ export default function ProductDetailPage() {
     return (
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <p className="text-6xl mb-4">🔍</p>
-        <h1 className="font-mono font-bold text-2xl">Product Not Found</h1>
+        <h1 className="font-display font-bold text-2xl">Product Not Found</h1>
         <p className="text-muted-foreground mt-2">
           The product you&apos;re looking for doesn&apos;t exist.
         </p>
@@ -112,7 +112,7 @@ export default function ProductDetailPage() {
             </div>
             {/* Badge */}
             {product.badge && (
-              <div className="absolute top-4 left-4 px-3 py-1.5 rounded-lg bg-cyber text-black text-xs font-bold uppercase">
+              <div className="absolute top-4 left-4 px-3 py-1.5 rounded-lg bg-cyber text-white text-xs font-bold uppercase">
                 {product.badge}
               </div>
             )}
@@ -134,7 +134,7 @@ export default function ProductDetailPage() {
               </div>
             ))}
             <div className="aspect-square rounded-xl bg-card border border-border flex items-center justify-center cursor-pointer hover:border-cyber/30 transition-all">
-              <span className="text-xs text-muted-foreground font-mono">360°</span>
+              <span className="text-xs text-muted-foreground font-display">360°</span>
             </div>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function ProductDetailPage() {
             <p className="text-xs uppercase tracking-wider text-cyber font-medium mb-1">
               {product.category}
             </p>
-            <h1 className="font-mono font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight">
+            <h1 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight">
               {product.name}
             </h1>
           </div>
@@ -179,10 +179,10 @@ export default function ProductDetailPage() {
 
           {/* Price */}
           <div className="flex items-baseline gap-3">
-            <span className="font-mono font-bold text-3xl">{formatCurrency(product.price)}</span>
+            <span className="font-display font-bold text-3xl">{formatCurrency(product.price)}</span>
             {discount > 0 && (
               <>
-                <span className="font-mono text-lg text-muted-foreground line-through">
+                <span className="font-display text-lg text-muted-foreground line-through">
                   {formatCurrency(product.comparePrice)}
                 </span>
                 <span className="px-2 py-0.5 rounded-lg bg-destructive/10 text-destructive text-sm font-bold">
@@ -255,7 +255,7 @@ export default function ProductDetailPage() {
               >
                 <Minus className="w-4 h-4" />
               </button>
-              <span className="w-12 text-center font-mono font-medium">{quantity}</span>
+              <span className="w-12 text-center font-display font-medium">{quantity}</span>
               <button
                 onClick={() => setQuantity(quantity + 1)}
                 className="h-12 w-12 flex items-center justify-center hover:bg-secondary transition-colors"
@@ -266,7 +266,7 @@ export default function ProductDetailPage() {
 
             <button
               onClick={handleAddToCart}
-              className="flex-1 h-12 rounded-xl bg-cyber-gradient text-black font-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+              className="flex-1 h-12 rounded-xl bg-cyber-gradient text-white font-bold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
             >
               <ShoppingBag className="w-4 h-4" />
               Add to Cart — {formatCurrency(product.price * quantity)}
@@ -318,7 +318,7 @@ export default function ProductDetailPage() {
                     <span>Category</span><span className="font-medium text-foreground capitalize">{product.category}</span>
                   </div>
                   <div className="flex justify-between py-2 border-b border-border">
-                    <span>SKU</span><span className="font-mono text-foreground">CYB-{product.id.toString().padStart(4, "0")}</span>
+                    <span>SKU</span><span className="font-display text-foreground">CYB-{product.id.toString().padStart(4, "0")}</span>
                   </div>
                   <div className="flex justify-between py-2 border-b border-border">
                     <span>Stock</span><span className="font-medium text-foreground">{product.stock} units</span>
@@ -360,7 +360,7 @@ export default function ProductDetailPage() {
       {/* Related Products */}
       {relatedProducts.length > 0 && (
         <section className="mt-20">
-          <h2 className="font-mono font-bold text-2xl tracking-tight mb-6">
+          <h2 className="font-display font-bold text-2xl tracking-tight mb-6">
             You May Also <span className="text-cyber-gradient">Like</span>
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 stagger-children">

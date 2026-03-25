@@ -23,7 +23,7 @@ const sortOptions = [
   { label: "Best Sellers", value: "popular" },
 ];
 
-export default function ProductsPage() {
+function ProductsContent() {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category");
 
@@ -98,7 +98,7 @@ export default function ProductsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="font-mono font-bold text-2xl sm:text-3xl tracking-tight">
+          <h1 className="font-display font-bold text-2xl sm:text-3xl tracking-tight">
             {selectedCategory ? (
               <span className="capitalize">{selectedCategory}</span>
             ) : (
@@ -186,7 +186,7 @@ export default function ProductsPage() {
         )}>
           {/* Categories */}
           <div>
-            <h3 className="font-mono font-semibold text-sm tracking-wide mb-3">CATEGORIES</h3>
+            <h3 className="font-display font-semibold text-sm tracking-wide mb-3">CATEGORIES</h3>
             <div className="space-y-1">
               <button
                 onClick={() => setSelectedCategory(null)}
@@ -221,7 +221,7 @@ export default function ProductsPage() {
 
           {/* Price range */}
           <div>
-            <h3 className="font-mono font-semibold text-sm tracking-wide mb-3">PRICE RANGE</h3>
+            <h3 className="font-display font-semibold text-sm tracking-wide mb-3">PRICE RANGE</h3>
             <div className="flex gap-2">
               <input
                 type="number"
@@ -244,7 +244,7 @@ export default function ProductsPage() {
           {/* Active filters */}
           {(selectedCategory || searchQuery) && (
             <div>
-              <h3 className="font-mono font-semibold text-sm tracking-wide mb-3">ACTIVE FILTERS</h3>
+              <h3 className="font-display font-semibold text-sm tracking-wide mb-3">ACTIVE FILTERS</h3>
               <div className="flex flex-wrap gap-2">
                 {selectedCategory && (
                   <button
@@ -300,5 +300,18 @@ export default function ProductsPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense fallback={
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+        <div className="w-12 h-12 rounded-full skeleton mx-auto mb-4" />
+        <div className="w-48 h-6 rounded skeleton mx-auto" />
+      </div>
+    }>
+      <ProductsContent />
+    </Suspense>
   );
 }

@@ -30,13 +30,13 @@ export default function CartPage() {
         <div className="w-20 h-20 rounded-full bg-secondary mx-auto flex items-center justify-center mb-6">
           <ShoppingBag className="w-9 h-9 text-muted-foreground" />
         </div>
-        <h1 className="font-mono font-bold text-2xl sm:text-3xl">Your Cart is Empty</h1>
+        <h1 className="font-display font-bold text-2xl sm:text-3xl">Your Cart is Empty</h1>
         <p className="text-muted-foreground mt-2 max-w-sm mx-auto">
           Looks like you haven&apos;t added anything yet. Let&apos;s fix that!
         </p>
         <Link
           href="/products"
-          className="inline-flex items-center gap-2 mt-6 px-8 py-3.5 rounded-xl bg-cyber-gradient text-black font-bold text-sm hover:opacity-90 transition-opacity"
+          className="inline-flex items-center gap-2 mt-6 px-8 py-3.5 rounded-xl bg-cyber-gradient text-white font-bold text-sm hover:opacity-90 transition-opacity"
         >
           Start Shopping <ArrowRight className="w-4 h-4" />
         </Link>
@@ -53,7 +53,7 @@ export default function CartPage() {
         <span className="text-foreground font-medium">Cart ({count})</span>
       </nav>
 
-      <h1 className="font-mono font-bold text-2xl sm:text-3xl tracking-tight mb-8">
+      <h1 className="font-display font-bold text-2xl sm:text-3xl tracking-tight mb-8">
         Shopping <span className="text-cyber-gradient">Cart</span>
       </h1>
 
@@ -100,7 +100,7 @@ export default function CartPage() {
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
-                    <span className="w-10 text-center text-sm font-mono font-medium">{item.quantity}</span>
+                    <span className="w-10 text-center text-sm font-display font-medium">{item.quantity}</span>
                     <button
                       onClick={() => dispatch(updateQuantity({ id: item.id, color: item.color, size: item.size, quantity: item.quantity + 1 }))}
                       className="h-9 w-9 flex items-center justify-center hover:bg-secondary transition-colors"
@@ -108,7 +108,7 @@ export default function CartPage() {
                       <Plus className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                  <span className="font-mono font-bold text-base">
+                  <span className="font-display font-bold text-base">
                     {formatCurrency(item.price * item.quantity)}
                   </span>
                 </div>
@@ -136,7 +136,7 @@ export default function CartPage() {
         {/* Summary */}
         <div className="lg:col-span-1">
           <div className="sticky top-24 rounded-2xl bg-card border border-border p-6 space-y-5">
-            <h2 className="font-mono font-bold text-lg">Order Summary</h2>
+            <h2 className="font-display font-bold text-lg">Order Summary</h2>
 
             {/* Coupon */}
             <div className="flex gap-2">
@@ -169,7 +169,7 @@ export default function CartPage() {
               </div>
               <div className="border-t border-border pt-3 flex justify-between">
                 <span className="font-semibold text-base">Total</span>
-                <span className="font-mono font-bold text-xl">{formatCurrency(grandTotal)}</span>
+                <span className="font-display font-bold text-xl">{formatCurrency(grandTotal)}</span>
               </div>
             </div>
 
@@ -181,7 +181,7 @@ export default function CartPage() {
 
             <Link
               href="/checkout"
-              className="block w-full py-3.5 rounded-xl bg-cyber-gradient text-black font-bold text-sm text-center hover:opacity-90 transition-opacity"
+              className="block w-full py-3.5 rounded-xl bg-cyber-gradient text-white font-bold text-sm text-center hover:opacity-90 transition-opacity"
             >
               Proceed to Checkout
             </Link>

@@ -55,7 +55,7 @@ export function ProductCard({ product }: { product: Product }) {
         {/* Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
           {product.badge && (
-            <span className="px-2.5 py-1 rounded-lg bg-cyber text-black text-[10px] font-bold tracking-wide uppercase">
+            <span className="px-2.5 py-1 rounded-lg bg-cyber text-white text-[10px] font-bold tracking-wide uppercase">
               {product.badge}
             </span>
           )}
@@ -86,7 +86,7 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="absolute bottom-0 left-0 right-0 p-3 opacity-0 group-hover:opacity-100 translate-y-full group-hover:translate-y-0 transition-all duration-300">
           <button
             onClick={handleAddToCart}
-            className="w-full py-2.5 rounded-xl bg-cyber-gradient text-black font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+            className="w-full py-2.5 rounded-xl bg-cyber-gradient text-white font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
           >
             <ShoppingBag className="w-4 h-4" />
             Add to Cart
@@ -125,11 +125,11 @@ export function ProductCard({ product }: { product: Product }) {
 
         {/* Price */}
         <div className="flex items-center gap-2 mt-2">
-          <span className="font-mono font-bold text-base">
+          <span className="font-display font-bold text-base">
             {formatCurrency(product.price)}
           </span>
           {product.comparePrice > product.price && (
-            <span className="font-mono text-sm text-muted-foreground line-through">
+            <span className="font-display text-sm text-muted-foreground line-through">
               {formatCurrency(product.comparePrice)}
             </span>
           )}

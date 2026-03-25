@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
 import {
   ShoppingBag,
   Search,
@@ -10,6 +11,8 @@ import {
   Heart,
   User,
   ChevronDown,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { cn } from "@/app/lib/utils";
 import {
@@ -37,6 +40,9 @@ export function Header() {
   const mobileMenuOpen = useAppSelector((s) => s.ui.mobileMenuOpen);
   const [scrolled, setScrolled] = useState(false);
   const [catOpen, setCatOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -59,8 +65,9 @@ export function Header() {
   return (
     <>
       {/* Promo bar */}
-      <div className="bg-cyber text-black text-center text-xs sm:text-sm font-semibold py-1.5 tracking-wide">
-        🚀 FREE SHIPPING ON ORDERS $99+ &nbsp;|&nbsp; USE CODE: <span className="font-mono">CYBER25</span> FOR 25% OFF
+      <div className="bg-cyber-gradient text-white text-center text-xs sm:text-sm font-semibold py-1.5 tracking-wide">
+        🚀 FREE SHIPPING ON ORDERS $99+ &nbsp;|&nbsp; USE CODE:{" "}
+        <span className="font-display">CYBER25</span> FOR 25% OFF
       </div>
 
       <header
@@ -68,7 +75,7 @@ export function Header() {
           "sticky top-0 z-50 transition-all duration-300",
           scrolled
             ? "glass border-b border-border/50"
-            : "bg-background/95 backdrop-blur-sm"
+            : "bg-background/95 backdrop-blur-sm",
         )}
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -76,9 +83,11 @@ export function Header() {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 shrink-0">
               <div className="w-8 h-8 bg-cyber-gradient rounded-lg flex items-center justify-center">
-                <span className="font-mono font-black text-black text-sm">C</span>
+                <span className="font-display font-black text-white text-sm">
+                  C
+                </span>
               </div>
-              <span className="font-mono font-bold text-lg tracking-tighter hidden sm:block">
+              <span className="font-display font-bold text-lg tracking-tighter hidden sm:block">
                 CYBER<span className="text-cyber">MART</span>
               </span>
             </Link>
@@ -93,7 +102,12 @@ export function Header() {
                       className="flex items-center gap-1 px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
                     >
                       {link.label}
-                      <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", catOpen && "rotate-180")} />
+                      <ChevronDown
+                        className={cn(
+                          "w-3.5 h-3.5 transition-transform",
+                          catOpen && "rotate-180",
+                        )}
+                      />
                     </button>
                   ) : (
                     <Link
@@ -117,7 +131,9 @@ export function Header() {
                           <span className="text-lg">{cat.icon}</span>
                           <div>
                             <p className="font-medium">{cat.name}</p>
-                            <p className="text-xs text-muted-foreground">{cat.count} products</p>
+                            <p className="text-xs text-muted-foreground">
+                              {cat.count} products
+                            </p>
                           </div>
                         </Link>
                       ))}
@@ -136,14 +152,27 @@ export function Header() {
               >
                 <Search className="w-4 h-4" />
                 <span className="hidden md:block">Search</span>
-                <kbd className="hidden md:inline-flex h-5 items-center gap-0.5 rounded border border-border bg-muted px-1.5 text-[10px] font-mono font-medium text-muted-foreground">
-                  ⌘K
+                <kbd className="hidden md:inline-flex h-6 pt-[3px] items-center gap-0.5 rounded border border-border bg-muted px-1.5 text-[10px] font-display font-medium text-muted-foreground">
+                  ⌘ K
                 </kbd>
               </button>
 
               {/* Wishlist */}
               <button className="relative h-9 w-9 rounded-lg hover:bg-secondary flex items-center justify-center transition-colors">
                 <Heart className="w-[18px] h-[18px]" />
+              </button>
+
+              {/* Theme Toggle */}
+              <button
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                className="relative h-9 w-9 rounded-lg hover:bg-secondary flex items-center justify-center transition-colors"
+              >
+                {mounted &&
+                  (theme === "dark" ? (
+                    <Sun className="w-[18px] h-[18px]" />
+                  ) : (
+                    <Moon className="w-[18px] h-[18px]" />
+                  ))}
               </button>
 
               {/* Account */}
@@ -158,7 +187,7 @@ export function Header() {
               >
                 <ShoppingBag className="w-[18px] h-[18px]" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-cyber text-black text-[10px] font-bold">
+                  <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-cyber text-white text-[10px] font-bold">
                     {cartCount}
                   </span>
                 )}
@@ -169,7 +198,11 @@ export function Header() {
                 className="lg:hidden h-9 w-9 rounded-lg hover:bg-secondary flex items-center justify-center transition-colors"
                 onClick={() => dispatch(toggleMobileMenu())}
               >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {mobileMenuOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
               </button>
             </div>
           </div>

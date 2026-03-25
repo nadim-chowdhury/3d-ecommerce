@@ -35,7 +35,7 @@ export default function HomePage() {
                 </span>
               </div>
 
-              <h1 className="font-mono font-black text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.05] tracking-tighter">
+              <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.05] tracking-tighter">
                 Shop in{" "}
                 <span className="text-cyber-gradient">3D</span>
                 <br />
@@ -50,7 +50,7 @@ export default function HomePage() {
               <div className="flex flex-wrap gap-3 mt-8">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-cyber-gradient text-black font-bold text-sm hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-cyber-gradient text-white font-bold text-sm hover:opacity-90 transition-opacity"
                 >
                   Explore Products <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -66,7 +66,7 @@ export default function HomePage() {
               <div className="flex flex-wrap gap-6 sm:gap-10 mt-10">
                 {stats.map((stat) => (
                   <div key={stat.label}>
-                    <p className="font-mono font-bold text-xl sm:text-2xl text-cyber">
+                    <p className="font-display font-bold text-xl sm:text-2xl text-cyber">
                       {stat.value}
                     </p>
                     <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
@@ -87,7 +87,7 @@ export default function HomePage() {
                 <div className="absolute inset-14 rounded-3xl bg-card-gradient border border-border flex items-center justify-center overflow-hidden">
                   <div className="text-center">
                     <span className="text-8xl block mb-4">👟</span>
-                    <p className="font-mono font-bold text-sm text-muted-foreground">
+                    <p className="font-display font-bold text-sm text-muted-foreground">
                       360° VIEW
                     </p>
                     <p className="text-xs text-muted-foreground mt-1">
@@ -138,7 +138,7 @@ export default function HomePage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between mb-8">
             <div>
-              <h2 className="font-mono font-bold text-2xl sm:text-3xl tracking-tight">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight">
                 Shop by <span className="text-cyber-gradient">Category</span>
               </h2>
               <p className="text-muted-foreground text-sm mt-1">
@@ -179,7 +179,7 @@ export default function HomePage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between mb-8">
             <div>
-              <h2 className="font-mono font-bold text-2xl sm:text-3xl tracking-tight">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight">
                 Featured <span className="text-cyber-gradient">Products</span>
               </h2>
               <p className="text-muted-foreground text-sm mt-1">
@@ -210,7 +210,7 @@ export default function HomePage() {
               <span className="inline-block px-3 py-1 rounded-full bg-cyber/10 text-cyber text-xs font-bold tracking-wide uppercase mb-4">
                 Limited Time Offer
               </span>
-              <h2 className="font-mono font-black text-3xl sm:text-4xl lg:text-5xl tracking-tighter leading-tight">
+              <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl tracking-tighter leading-tight">
                 Mega Sale<br />
                 <span className="text-cyber-gradient">Up to 50% Off</span>
               </h2>
@@ -220,13 +220,13 @@ export default function HomePage() {
               </p>
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 mt-6 px-7 py-3.5 rounded-xl bg-cyber-gradient text-black font-bold text-sm hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 mt-6 px-7 py-3.5 rounded-xl bg-cyber-gradient text-white font-bold text-sm hover:opacity-90 transition-opacity"
               >
                 Shop the Sale <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
             {/* Decorative */}
-            <div className="absolute right-8 bottom-8 text-[120px] sm:text-[180px] opacity-10 leading-none font-mono font-black select-none hidden md:block">
+            <div className="absolute right-8 bottom-8 text-[120px] sm:text-[180px] opacity-10 leading-none font-display font-black select-none hidden md:block">
               50%
             </div>
           </div>
@@ -238,7 +238,7 @@ export default function HomePage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between mb-8">
             <div>
-              <h2 className="font-mono font-bold text-2xl sm:text-3xl tracking-tight">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight">
                 New <span className="text-cyber-gradient">Arrivals</span>
               </h2>
               <p className="text-muted-foreground text-sm mt-1">
@@ -265,7 +265,7 @@ export default function HomePage() {
       <section className="py-16 sm:py-20">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <h2 className="font-mono font-bold text-2xl sm:text-3xl tracking-tight">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight">
               What Our <span className="text-cyber-gradient">Customers</span> Say
             </h2>
             <p className="text-muted-foreground text-sm mt-1">
@@ -288,7 +288,7 @@ export default function HomePage() {
                   &ldquo;{t.text}&rdquo;
                 </p>
                 <div className="flex items-center gap-3 mt-5">
-                  <div className="h-10 w-10 rounded-full bg-cyber/10 flex items-center justify-center text-cyber font-mono font-bold text-sm">
+                  <div className="h-10 w-10 rounded-full bg-cyber/10 flex items-center justify-center text-cyber font-display font-bold text-sm">
                     {t.avatar}
                   </div>
                   <div>
@@ -305,7 +305,7 @@ export default function HomePage() {
       {/* ══════════════════ CTA ══════════════════ */}
       <section className="py-20 sm:py-28 bg-hero-gradient pattern-grid">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-mono font-black text-3xl sm:text-4xl lg:text-5xl tracking-tighter">
+          <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl tracking-tighter">
             Ready to <span className="text-cyber-gradient">Experience</span> the Future?
           </h2>
           <p className="text-muted-foreground text-base sm:text-lg mt-4 max-w-lg mx-auto">
@@ -313,7 +313,7 @@ export default function HomePage() {
           </p>
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 mt-8 px-8 py-4 rounded-xl bg-cyber-gradient text-black font-bold text-base hover:opacity-90 transition-opacity glow-cyber-strong"
+            className="inline-flex items-center gap-2 mt-8 px-8 py-4 rounded-xl bg-cyber-gradient text-white font-bold text-base hover:opacity-90 transition-opacity glow-cyber-strong"
           >
             Start Shopping <ArrowRight className="w-5 h-5" />
           </Link>

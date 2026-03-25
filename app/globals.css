@@ -3,16 +3,17 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ──────────────────────────────────────────────────
-   TOXIC CYBER — Design System
-   Black #000 · White #FFF · Green #00FFAA
-   Dark-first, neon-accented, brutalist luxury.
+   ROSELINE — Design System
+   Black #000 · White #FFF · Rose #F43F5E
+   Dark-first, rose-accented, bold modern luxury.
    ────────────────────────────────────────────────── */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: var(--font-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", monospace;
 
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -31,9 +32,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-cyber: #00FFAA;
-  --color-cyber-dim: #00cc88;
-  --color-neon-pink: #FF3366;
+  --color-cyber: #F43F5E;
+  --color-cyber-dim: #E11D48;
+  --color-neon-pink: #FB7185;
   --color-neon-blue: #3366FF;
   --color-neon-yellow: #FFAA00;
 
@@ -53,8 +54,8 @@
   --popover: #0A0A0A;
   --popover-foreground: #FFFFFF;
 
-  --primary: #00FFAA;
-  --primary-foreground: #000000;
+  --primary: #F43F5E;
+  --primary-foreground: #FFFFFF;
 
   --secondary: #1A1A1A;
   --secondary-foreground: #E0E0E0;
@@ -63,13 +64,13 @@
   --muted-foreground: #888888;
 
   --accent: #1A1A1A;
-  --accent-foreground: #00FFAA;
+  --accent-foreground: #F43F5E;
 
   --destructive: #FF3366;
 
   --border: #1A1A1A;
   --input: #1A1A1A;
-  --ring: #00FFAA;
+  --ring: #F43F5E;
 
   --radius: 0.75rem;
 }
@@ -84,7 +85,7 @@
   --popover: #FFFFFF;
   --popover-foreground: #0A0A0A;
 
-  --primary: #00CC88;
+  --primary: #E11D48;
   --primary-foreground: #FFFFFF;
 
   --secondary: #F0F0F0;
@@ -94,13 +95,13 @@
   --muted-foreground: #666666;
 
   --accent: #F0F0F0;
-  --accent-foreground: #009966;
+  --accent-foreground: #E11D48;
 
   --destructive: #FF3366;
 
   --border: #E5E5E5;
   --input: #E5E5E5;
-  --ring: #00CC88;
+  --ring: #E11D48;
 }
 
 @layer base {
@@ -125,22 +126,22 @@
   /* Cyber glow effects */
   .glow-cyber {
     box-shadow:
-      0 0 20px rgba(0, 255, 170, 0.15),
-      0 0 60px rgba(0, 255, 170, 0.08);
+      0 0 20px rgba(244, 63, 94, 0.15),
+      0 0 60px rgba(244, 63, 94, 0.08);
   }
   .glow-cyber-strong {
     box-shadow:
-      0 0 20px rgba(0, 255, 170, 0.3),
-      0 0 60px rgba(0, 255, 170, 0.15),
-      0 0 100px rgba(0, 255, 170, 0.05);
+      0 0 20px rgba(244, 63, 94, 0.3),
+      0 0 60px rgba(244, 63, 94, 0.15),
+      0 0 100px rgba(244, 63, 94, 0.05);
   }
   .glow-cyber-text {
-    text-shadow: 0 0 20px rgba(0, 255, 170, 0.5);
+    text-shadow: 0 0 20px rgba(244, 63, 94, 0.5);
   }
 
   /* Gradient backgrounds */
   .bg-cyber-gradient {
-    background: linear-gradient(135deg, #00FFAA, #00CC88, #009966);
+    background: linear-gradient(135deg, #F43F5E, #E11D48, #BE123C);
   }
   .bg-dark-gradient {
     background: linear-gradient(180deg, #0A0A0A 0%, #000000 100%);
@@ -148,13 +149,16 @@
   .bg-card-gradient {
     background: linear-gradient(145deg, #0F0F0F 0%, #0A0A0A 50%, #050505 100%);
   }
+  :is(.light) .bg-card-gradient {
+    background: linear-gradient(145deg, #FFFFFF 0%, #FAFAFA 50%, #F5F5F5 100%);
+  }
   .bg-hero-gradient {
-    background: radial-gradient(ellipse at 50% 0%, rgba(0, 255, 170, 0.08) 0%, transparent 60%);
+    background: radial-gradient(ellipse at 50% 0%, rgba(244, 63, 94, 0.08) 0%, transparent 60%);
   }
 
   /* Text gradient */
   .text-cyber-gradient {
-    background: linear-gradient(135deg, #00FFAA, #00CC88);
+    background: linear-gradient(135deg, #F43F5E, #E11D48);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -165,6 +169,10 @@
     background: rgba(10, 10, 10, 0.8);
     backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  :is(.light) .glass {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.08);
   }
   .glass-light {
     background: rgba(255, 255, 255, 0.8);
@@ -182,7 +190,7 @@
 
   /* Dot pattern */
   .pattern-dots {
-    background-image: radial-gradient(circle, rgba(0, 255, 170, 0.08) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(244, 63, 94, 0.08) 1px, transparent 1px);
     background-size: 30px 30px;
   }
 
@@ -205,7 +213,7 @@
   }
   .hover-lift:hover {
     transform: translateY(-4px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
   }
 
   /* Cyber border animation */
@@ -219,7 +227,7 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, #00FFAA, transparent 40%, transparent 60%, #00FFAA);
+    background: linear-gradient(135deg, #F43F5E, transparent 40%, transparent 60%, #F43F5E);
     mask:
       linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
@@ -244,7 +252,7 @@
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(0, 255, 170, 0.3); }
+::-webkit-scrollbar-thumb:hover { background: rgba(244, 63, 94, 0.3); }
 
 /* ─── Page transitions ─── */
 @keyframes fade-in-up {

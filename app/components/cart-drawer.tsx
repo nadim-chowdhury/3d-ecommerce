@@ -39,7 +39,7 @@ export function CartDrawer() {
         <div className="flex items-center justify-between p-5 border-b border-border">
           <div className="flex items-center gap-2">
             <ShoppingBag className="w-5 h-5 text-cyber" />
-            <h2 className="font-mono font-bold text-lg">Cart ({count})</h2>
+            <h2 className="font-display font-bold text-lg">Cart ({count})</h2>
           </div>
           <button
             onClick={() => dispatch(setCartOpen(false))}
@@ -63,7 +63,7 @@ export function CartDrawer() {
               <Link
                 href="/products"
                 onClick={() => dispatch(setCartOpen(false))}
-                className="mt-4 px-6 py-2.5 rounded-lg bg-cyber-gradient text-black font-semibold text-sm hover:opacity-90 transition-opacity inline-flex items-center gap-2"
+                className="mt-4 px-6 py-2.5 rounded-lg bg-cyber-gradient text-white font-semibold text-sm hover:opacity-90 transition-opacity inline-flex items-center gap-2"
               >
                 Browse Products <ArrowRight className="w-4 h-4" />
               </Link>
@@ -103,7 +103,7 @@ export function CartDrawer() {
                       )}
                     </div>
                     <div className="flex items-center justify-between mt-2">
-                      <span className="font-mono font-semibold text-sm text-cyber">
+                      <span className="font-display font-semibold text-sm text-cyber">
                         {formatCurrency(item.price)}
                       </span>
                       <div className="flex items-center gap-1">
@@ -169,7 +169,7 @@ export function CartDrawer() {
           <div className="p-5 border-t border-border space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-muted-foreground text-sm">Subtotal</span>
-              <span className="font-mono font-bold text-lg">
+              <span className="font-display font-bold text-lg">
                 {formatCurrency(total)}
               </span>
             </div>
@@ -179,7 +179,7 @@ export function CartDrawer() {
             <Link
               href="/checkout"
               onClick={() => dispatch(setCartOpen(false))}
-              className="block w-full py-3 rounded-lg bg-cyber-gradient text-black font-semibold text-sm text-center hover:opacity-90 transition-opacity"
+              className="block w-full py-3 rounded-lg bg-cyber-gradient text-white font-semibold text-sm text-center hover:opacity-90 transition-opacity"
             >
               Proceed to Checkout
             </Link>

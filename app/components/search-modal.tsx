@@ -112,7 +112,7 @@ export function SearchModal() {
                         {product.category}
                       </p>
                     </div>
-                    <span className="font-mono text-sm text-cyber font-semibold">
+                    <span className="font-display text-sm text-cyber font-semibold">
                       ${product.price}
                     </span>
                     <ArrowRight className="w-4 h-4 text-muted-foreground" />
